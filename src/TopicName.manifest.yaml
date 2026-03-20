@@ -1,0 +1,8 @@
+aru:
+  address: messaging.TopicName
+  file: src/TopicName.php
+  layer: L0_PRIMITIVE
+  description: >
+    Branded type wrapping an event topic string to prevent
+    primitive obsession in messaging APIs.
+  depends_on: []

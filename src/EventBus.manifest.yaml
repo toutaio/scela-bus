@@ -1,0 +1,21 @@
+aru:
+  address: messaging.event.emit.EventBus
+  file: src/EventBus.php
+  layer: L3_ORGANISM
+  description: >
+    In-process event bus that delivers messages to subscribers
+    registered by TopicName. Returns Result with MessagingError
+    on handler failure.
+  depends_on:
+    - messaging.Message
+    - messaging.TopicName
+    - messaging.MessagingError
+  composition_patterns:
+    - pattern: FORK
+      description: >
+        publish() fans out a single message to all subscribers
+        registered for the message topic.
+    - pattern: OBSERVE
+      description: >
+        subscribe() registers a handler that observes events
+        on a given TopicName without coupling to the publisher.

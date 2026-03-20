@@ -1,0 +1,10 @@
+aru:
+  address: messaging.Message
+  file: src/Message.php
+  layer: L0_PRIMITIVE
+  description: >
+    Immutable message carrying a branded TopicName and EventPayload
+    through the in-process event bus.
+  depends_on:
+    - messaging.TopicName
+    - messaging.EventPayload

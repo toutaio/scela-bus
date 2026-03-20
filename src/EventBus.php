@@ -6,7 +6,6 @@ namespace Touta\Scela;
 
 use Touta\Aria\Runtime\Failure;
 use Touta\Aria\Runtime\Result;
-use Touta\Aria\Runtime\StructuredFailure;
 use Touta\Aria\Runtime\Success;
 
 final class EventBus
@@ -17,27 +16,27 @@ final class EventBus
     /**
      * @param callable(Message): void $handler
      */
-    public function subscribe(string $topic, callable $handler): void
+    public function subscribe(TopicName $topic, callable $handler): void
     {
-        $this->subscribers[$topic] ??= [];
-        $this->subscribers[$topic][] = $handler;
+        $this->subscribers[$topic->value] ??= [];
+        $this->subscribers[$topic->value][] = $handler;
     }
 
     /**
-     * @return Success<bool>|Failure<StructuredFailure>
+     * @return Success<bool>|Failure<MessagingError>
      */
     public function publish(Message $message): Result
     {
-        $handlers = $this->subscribers[$message->topic()] ?? [];
+        $handlers = $this->subscribers[$message->topic()->value] ?? [];
 
         foreach ($handlers as $handler) {
             try {
                 $handler($message);
             } catch (\Throwable $e) {
-                return Failure::from(new StructuredFailure(
-                    'HANDLER_ERROR',
-                    "Subscriber failed for topic \"{$message->topic()}\": {$e->getMessage()}",
-                    ['topic' => $message->topic(), 'exception' => $e::class],
+                return Failure::from(new MessagingError(
+                    MessagingError::HANDLER_FAILED,
+                    "Subscriber failed for topic \"{$message->topic()->value}\": {$e->getMessage()}",
+                    ['topic' => $message->topic()->value, 'exception' => $e::class],
                 ));
             }
         }

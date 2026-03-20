@@ -1,0 +1,12 @@
+aru:
+  address: messaging.MessagingError
+  file: src/MessagingError.php
+  layer: L0_PRIMITIVE
+  description: >
+    Domain-typed error for messaging failures. Replaces generic
+    StructuredFailure with messaging-specific error codes.
+  depends_on: []
+  error_codes:
+    - MESSAGING.NO_SUBSCRIBERS
+    - MESSAGING.HANDLER_FAILED
+    - MESSAGING.INVALID_TOPIC

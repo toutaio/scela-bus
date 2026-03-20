@@ -1,0 +1,8 @@
+aru:
+  address: messaging.EventPayload
+  file: src/EventPayload.php
+  layer: L0_PRIMITIVE
+  description: >
+    Branded type wrapping an event payload (mixed) to enforce
+    explicit unwrapping at consumption boundaries.
+  depends_on: []

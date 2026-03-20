@@ -6,23 +6,27 @@ namespace Touta\Scela;
 
 final readonly class Message
 {
+    private TopicName $topic;
+    private EventPayload $payload;
+
     /**
-     * @param array<string, mixed> $payload
+     * @param TopicName|string $topic
+     * @param EventPayload|mixed $payload
      */
     public function __construct(
-        private string $topic,
-        private array $payload,
-    ) {}
+        TopicName|string $topic,
+        mixed $payload = null,
+    ) {
+        $this->topic = $topic instanceof TopicName ? $topic : new TopicName($topic);
+        $this->payload = $payload instanceof EventPayload ? $payload : new EventPayload($payload);
+    }
 
-    public function topic(): string
+    public function topic(): TopicName
     {
         return $this->topic;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function payload(): array
+    public function payload(): EventPayload
     {
         return $this->payload;
     }
